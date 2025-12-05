@@ -1,0 +1,298 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 50% 100%, #001f33 0%, #003366 40%, #001122 100%);
+  overflow-x: hidden;
+  color: #fff;
+  position: relative;
+}
+
+header {
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: center;
+  padding: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #ffcc00;
+}
+
+nav button {
+  background-color: #ff6600;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  background-color: #ffa31a;
+  transform: scale(1.1);
+}
+
+section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 2rem;
+  color: #00ccff;
+  margin-bottom: 1rem;
+}
+
+.zonas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.zona {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 900px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+}
+
+.zona img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 1.5rem;
+}
+
+footer {
+  background-color: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* 🐠 Animais Marinhos (imagens) */
+.animal {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+}
+
+/* 🐟 Peixe */
+.peixe {
+  width: 120px;
+  height: 80px;
+  bottom: 20%;
+  background-image: url('https://pngimg.com/uploads/fish/fish_PNG2519.png');
+  animation: swimRight 25s linear infinite, float 4s ease-in-out infinite;
+}
+
+/* 🐢 Tartaruga */
+.tartaruga {
+  width: 150px;
+  height: 100px;
+  bottom: 10%;
+  background-image: url('https://pngimg.com/uploads/sea_turtle/sea_turtle_PNG22.png');
+  animation: swimLeft 40s linear infinite, float 6s ease-in-out infinite;
+}
+
+/* 🐙 Polvo */
+.polvo {
+  width: 130px;
+  height: 130px;
+  bottom: 30%;
+  background-image: url('https://pngimg.com/uploads/octopus/octopus_PNG46.png');
+  animation: swimRight 35s linear infinite, float 5s ease-in-out infinite;
+}
+
+/* 🐬 Golfinho */
+.golfinho {
+  width: 200px;
+  height: 100px;
+  bottom: 40%;
+  background-image: url('https://pngimg.com/uploads/dolphin/dolphin_PNG16.png');
+  animation: swimLeft 30s linear infinite, float 3s ease-in-out infinite;
+}
+
+/* 🐋 Orca */
+.orca {
+  width: 250px;
+  height: 140px;
+  bottom: 50%;
+  background-image: url('https://pngimg.com/uploads/killer_whale/killer_whale_PNG6.png');
+  animation: swimRight 50s linear infinite, float 5s ease-in-out infinite;
+}
+
+/* 🌊 Animações de nado */
+@keyframes swimRight {
+  0% { left: -300px; transform: scaleX(1); }
+  100% { left: 110%; transform: scaleX(1); }
+}
+
+@keyframes swimLeft {
+  0% { left: 110%; transform: scaleX(-1); }
+  100% { left: -300px; transform: scaleX(-1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* 💨 Bolhas */
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: rise 12s infinite ease-in;
+}
+
+@keyframes rise {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+}
+
+/* 🪟 Modais */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.modal.active { display: flex; }
+
+#ajuda ul {
+  list-style: none;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+
+/* ===== Modal da Câmera ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 30, 60, 0.7); /* Azul escuro translúcido */
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  position: relative;
+  background: linear-gradient(180deg, rgba(0,120,180,0.95), rgba(0,60,100,0.95));
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  max-width: 720px;
+  width: 92%;
+}
+
+.modal-title {
+  color: #ffffff;
+  margin: 6px 0 12px 0;
+  font-size: 18px;
+}
+
+.video-wrap {
+  width: 100%;
+  display:flex;
+  justify-content:center;
+}
+
+video#video {
+  border-radius: 12px;
+  width: 640px;
+  max-width: 100%;
+  height: auto;
+  background: #000;
+}
+
+.controls {
+  display:flex;
+  gap: 14px;
+  margin-top: 12px;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Botão circular foto */
+.botao-foto {
+  background-color: #00c0e8;
+  border: none;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: #00324a;
+}
+
+/* Botão fechar (canto) */
+.botao-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* status text */
+.modal-status {
+  color: #e0f7ff;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+df-messenger {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+df-messenger.aberto {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}

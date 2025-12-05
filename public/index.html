@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zonas dos Oceanos - Conscientização</title>
+  <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Zonas dos Oceanos 🌊</h1>
+    <nav>
+      <button id="abrirIA">IA de Reconhecimento</button>
+      <button id="btnAbrirChatbot">Chat-Bot</button>
+      <button onclick="scrollToSection('zonas')">Explorar</button>
+      <button onclick="scrollToSection('ajuda')">Como Ajudar</button>
+      <button onclick="shareSite()">Compartilhar</button>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Conheça as Zonas dos Oceanos</h2>
+    <p>Os oceanos são imensos e cheios de mistérios. Cada zona abriga ecossistemas únicos que precisam ser preservados para manter o equilíbrio do planeta.</p>
+  </section>
+
+  <section id="zonas" class="zonas">
+    <h2>As Zonas dos Oceanos</h2>
+
+    <div class="zona">
+      <img src="static/20251107_1617_Profundezas do Mar_simple_compose_01k9fvzwbfewqb07d2k4pwa23f.png" alt="Zona Epipelágica">
+      <div class="info">
+        <h3>🌞 Zona Epipelágica (Superficial)</h3>
+        <p>Da superfície até 200 m. É iluminada e cheia de vida — lar de tartarugas, peixes e golfinhos.</p>
+      </div>
+    </div>
+
+    <div class="zona">
+      <img src="static/20251107_1621_Zona Mesopelágica_simple_compose_01k9fw56pbfcxbv07b93qmmtsf.png" alt="Zona Mesopelágica">
+      <div class="info">
+        <h3>🌅 Zona Mesopelágica (Meia-luz)</h3>
+        <p>Com pouca luz, abriga lulas, peixes brilhantes e criaturas misteriosas.</p>
+      </div>
+    </div>
+
+    <div class="zona">
+      <img src="static/20251107_1633_Profundezas do Oceano_simple_compose_01k9fww7fnedvbqrgxbnf8db4q (1).png" alt="Zona Batial">
+      <div class="info">
+        <h3>🌌 Zona Batial</h3>
+        <p>Escura e fria, onde vivem espécies adaptadas à ausência de luz, como o peixe-lanterna.</p>
+      </div>
+    </div>
+
+    <div class="zona">
+      <img src="static/20251114_1559_Mundo Abissal Profundo_simple_compose_01ka1vp2jkefvvrergy1mxgzfg.png" alt="Zona Abissal">
+      <div class="info">
+        <h3>🌑 Zona Abissal</h3>
+        <p>Alta pressão, frio extremo e seres surpreendentes — o verdadeiro abismo do oceano.</p>
+      </div>
+    </div>
+
+    <div class="zona">
+      <img src="static/20251114_1610_Misteriosa Zona Hadal_simple_compose_01ka1wacbaf0sb184j832jr010.png" alt="Zona Hadal">
+      <div class="info">
+        <h3>⚫ Zona Hadal</h3>
+        <p>Mais de 6.000 metros de profundidade. Um mundo quase inexplorado e fascinante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ajuda">
+    <h2>Como Ajudar a Preservar os Oceanos</h2>
+    <ul>
+      <li>♻️ Reduza o uso de plásticos descartáveis.</li>
+      <li>🐢 Apoie organizações de proteção marinha.</li>
+      <li>🚯 Evite jogar lixo em praias e rios.</li>
+      <li>🐠 Consuma peixes de forma sustentável.</li>
+      <li>🌍 Compartilhe conhecimento sobre a vida marinha.</li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2025 Projeto Conscientização dos Oceanos | Feito com 🌊 e respeito pela vida marinha.
+  </footer>
+
+  <!-- 🐠 Animais Marinhos -->
+  <div class="animal peixe"></div>
+  <div class="animal tartaruga"></div>
+  <div class="animal polvo"></div>
+  <div class="animal golfinho"></div>
+  <div class="animal orca"></div>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+  <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>
